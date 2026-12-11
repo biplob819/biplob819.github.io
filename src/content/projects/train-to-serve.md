@@ -1,7 +1,7 @@
 ---
 title: Train to Serve
 tagline: LoRA and QLoRA tuning of a small open model on one or two free Kaggle T4 GPUs, a pre-registered promotion gate, and multi-LoRA serving on vLLM, on a synthetic text-to-SQL dataset.
-kind: open-source
+kind: case-study
 status: shipped
 role: Product and build
 year: 2026
@@ -55,13 +55,13 @@ methodology:
   - Every Kaggle result checked against its pinned code before it is committed
 images:
   - src: https://raw.githubusercontent.com/biplob819/train-to-serve/HEAD/docs/assets/system-design.svg
-    alt: "System design: prepare the data, train with LoRA or QLoRA on one or two GPUs, evaluate on held-out data, promote through a pre-registered gate and serve several adapters from one vLLM server, with what is not built here"
+    alt: "System design, the decision view: the job to be done, then how to train, how to know an adapter is better and how to serve it, each with its trade-off and measured outcome, and what a larger deployment would add"
     kind: system
-    caption: Solid boxes are built and tested here on Kaggle T4 GPUs; dashed boxes are not built here (a model registry with sign-off, multi-node training, a live-traffic canary, tuned kernels, autoscaling).
+    caption: "The decision view, for a PM or AI architect: each decision from training to serving, the options weighed and what the runs showed. Solid boxes are built and tested here on Kaggle T4 GPUs or a laptop; dashed boxes are not built here (multi-node training, a model registry with sign-off, a canary on live traffic, tuned kernels, autoscaling)."
   - src: https://raw.githubusercontent.com/biplob819/train-to-serve/HEAD/docs/assets/architecture.svg
-    alt: "How the experiment is built: the Kaggle notebook's steps on free T4 GPUs, the results zip, and the landing check, results and dashboard on a laptop"
+    alt: "How it is built: the Kaggle notebook on two T4 GPUs, GitHub and the laptop, the interfaces between them, and the data"
     kind: architecture
-    caption: "How the experiment is built: each GPU step runs in a Kaggle notebook pinned to the code, and its results are checked before they are committed."
+    caption: "The build view, for engineers: the components on each side (the Kaggle notebook, GitHub, the laptop), the interfaces between them (a clone at a pinned git tag, adapter files outside git, an OpenAI-compatible HTTP API, the results zip), the data and the pinned versions."
   - src: https://raw.githubusercontent.com/biplob819/train-to-serve/HEAD/docs/assets/dataflow.svg
     alt: "Data flow: one held-out row from prompt to execution in SQLite, scoring, the promotion rule and the serving verdict"
     kind: dataflow

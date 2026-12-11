@@ -1,7 +1,7 @@
 ---
 title: GPU Cluster Scheduler
 tagline: Five GPU scheduling policies and SLURM compared on a laptop Kubernetes cluster with simulated GPUs and a synthetic trace, plus one real GPU VM set up by hand.
-kind: open-source
+kind: case-study
 status: shipped
 role: Product and build
 year: 2026
@@ -52,13 +52,13 @@ methodology:
   - Descriptive comparisons where the prereg sets no threshold
 images:
   - src: https://raw.githubusercontent.com/biplob819/gpu-cluster-scheduler/HEAD/docs/assets/system-design.svg
-    alt: "System design: where Kueue admission, Volcano gang scheduling, kube-scheduler pack and spread scoring and time-slicing act on one shared pool of simulated GPUs, with observability, the one real GPU VM and what is not built here"
+    alt: "System design, the decision view: who uses the shared GPU pool and what each team needs, what goes wrong with no policy, four levers grouped by the question each answers, and each lever's trade-off and measured outcome"
     kind: system
-    caption: Blue boxes are built and tested here on the simulated cluster; orange ran on the one real GPU VM; dashed boxes are not built here (a real device plugin, multi-node GPU fabric, MIG, chargeback). Each policy ran alone on a fresh cluster, so the stack shows where each acts, not a tested combination.
+    caption: "The decision view, for a PM or AI architect choosing how to run a shared GPU pool: each column follows a need from the problem to the lever that answers it and what that lever did, on simulated GPUs and a synthetic trace. Grey boxes are the teams and their problems, blue is built and tested here, orange is the one real GPU VM, and dashed boxes are not built here. Each policy ran alone on a fresh cluster."
   - src: https://raw.githubusercontent.com/biplob819/gpu-cluster-scheduler/HEAD/docs/assets/architecture.svg
-    alt: "How the experiment is built: the simulated laptop cluster, the policies, SLURM in containers, the collector and the real-VM path"
+    alt: "How it is built, the build view: the laptop's kind cluster with simulated GPUs, the schedulers under test, SLURM in containers, the one Google Cloud L4 VM, the interfaces between them and the data stores"
     kind: architecture
-    caption: "How the experiment is built: the trace replay, the scheduler under test, the event collector and the results, and the real-VM runbook beside them."
+    caption: "The build view, for engineers: each component by where it runs, the interfaces between them, the data stores and the pinned versions."
   - src: https://raw.githubusercontent.com/biplob819/gpu-cluster-scheduler/HEAD/docs/assets/dataflow.svg
     alt: "Scheduling flow: a trace job through admission, placement, pending and eviction to the prereg verdicts"
     kind: dataflow
