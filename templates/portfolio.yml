@@ -69,6 +69,7 @@ methodology:
 
 # Diagrams and result images; paths are relative to this repo.
 images:
+  - { src: docs/system-design.svg, alt: "System design: the target system, built parts solid and not-built parts dashed", kind: system }   # shown first, labelled System design
   - { src: docs/architecture.svg, alt: Architecture of the system, kind: architecture }
   - { src: docs/dataflow.svg, alt: How data moves from source to answer, kind: dataflow }
   - { src: docs/results/headline.svg, alt: Headline result chart, kind: result, caption: One sentence on what the chart shows. }

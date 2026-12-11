@@ -12,7 +12,11 @@ const { project } = Astro.props as { project: Project };
 const d = project.data;
 const { Content, headings } = await render(project);
 const results = d.images.filter((im) => im.kind === 'result');
-const diagrams = d.images.filter((im) => im.kind === 'architecture' || im.kind === 'dataflow');
+// System design first, then the build's architecture, then the data flow.
+const diagrams = [...d.images.filter((im) => im.kind === 'system'), ...d.images.filter((im) => im.kind === 'architecture' || im.kind === 'dataflow')];
+const hasSystem = diagrams.some((im) => im.kind === 'system');
+const howTitle = hasSystem ? 'System design, architecture and data flow' : 'Architecture and data flow';
+const DIAGRAM_LABEL: Record<string, string> = { system: 'System design', architecture: 'Architecture', dataflow: 'Data flow' };
 const shots = d.images.filter((im) => im.kind === 'screenshot');
 const walk = d.images.find((im) => im.kind === 'walkthrough');
 const LINK_LABEL: Record<string, string> = { site: 'Website', demo: 'Live demo', repo: 'Code', report: 'Results report', package: 'Package', video: '90-second video', deck: 'Strategy deck', model: 'Model on Hugging Face', prd: 'PRD', prdOnePage: 'One-page PRD', techspec: 'Tech spec', howBuilt: 'How I built it', architecture: 'Architecture', dataflow: 'Data flow', methodology: 'Methodology' };
@@ -36,7 +40,7 @@ const pypi = d.links.package;
 const toc = [
   st.pain && { slug: 'pain', text: 'User pain and hypothesis' },
   st.priorities?.length && { slug: 'scope', text: 'Scope: built, cut, later' },
-  hasHow && { slug: 'how-it-works', text: 'Architecture and data flow' },
+  hasHow && { slug: 'how-it-works', text: howTitle },
   st.evals?.length && { slug: 'evals', text: 'Evals and performance' },
   st.improvements?.length && { slug: 'improvements', text: 'How it improved' },
   d.timeline.length > 0 && { slug: 'grew', text: 'How it grew' },
@@ -158,9 +162,9 @@ const facts = [
 
         {hasHow && (
           <section class="story" aria-labelledby="how-it-works">
-            <h2 id="how-it-works">Architecture and data flow</h2>
+            <h2 id="how-it-works">{howTitle}</h2>
             {diagrams.map((im) => (
-              <figure class="panel"><img src={im.src} alt={im.alt} loading="lazy" /><figcaption class="label">{im.kind === 'dataflow' ? 'Data flow' : 'Architecture'}{im.caption && ` · ${im.caption}`}</figcaption></figure>
+              <figure class="panel"><img src={im.src} alt={im.alt} loading="lazy" /><figcaption class="label">{DIAGRAM_LABEL[im.kind] ?? 'Architecture'}{im.caption && ` · ${im.caption}`}</figcaption></figure>
             ))}
             {diagrams.length === 0 && <p class="muted-note">Diagrams are being exported from the design docs. Until then, the tech spec below has the full architecture.</p>}
             {d.stack.length > 0 && <div class="stackrow"><span class="label">Tech stack</span><div class="stack">{d.stack.map((x) => <span>{x}</span>)}</div></div>}
