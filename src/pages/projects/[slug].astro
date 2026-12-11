@@ -32,14 +32,14 @@ const hasMethod = d.methodology.length > 0 || d.links.methodology;
 const linkUrls = new Set(links.map(([, v]) => v));
 const proofOnly = headings.some((h) => h.slug === 'proof') ? [] : d.proof.filter((pr) => !linkUrls.has(pr.url));
 const pypi = d.links.package;
-// Page order: hiring-manager essentials first, then the deep dive.
+// Page order follows the story (CLAUDE.md rule 7): pain, scope, how it works, then evals and the deep dive.
 const toc = [
   st.pain && { slug: 'pain', text: 'User pain and hypothesis' },
   st.priorities?.length && { slug: 'scope', text: 'Scope: built, cut, later' },
+  hasHow && { slug: 'how-it-works', text: 'Architecture and data flow' },
   st.evals?.length && { slug: 'evals', text: 'Evals and performance' },
   st.improvements?.length && { slug: 'improvements', text: 'How it improved' },
   d.timeline.length > 0 && { slug: 'grew', text: 'How it grew' },
-  hasHow && { slug: 'how-it-works', text: 'Architecture and data flow' },
   hasMethod && { slug: 'methodology', text: 'Methodology' },
   ...headings.filter((h) => h.depth === 2 && !((h.slug === 'how-it-works' && hasHow) || (h.slug === 'methodology' && hasMethod))).map((h) => ({ slug: h.slug, text: h.text })),
   st.monitoring?.length && { slug: 'monitoring', text: 'Metrics and monitoring' },
@@ -156,6 +156,24 @@ const facts = [
           </section>
         )}
 
+        {hasHow && (
+          <section class="story" aria-labelledby="how-it-works">
+            <h2 id="how-it-works">Architecture and data flow</h2>
+            {diagrams.map((im) => (
+              <figure class="panel"><img src={im.src} alt={im.alt} loading="lazy" /><figcaption class="label">{im.kind === 'dataflow' ? 'Data flow' : 'Architecture'}{im.caption && ` · ${im.caption}`}</figcaption></figure>
+            ))}
+            {diagrams.length === 0 && <p class="muted-note">Diagrams are being exported from the design docs. Until then, the tech spec below has the full architecture.</p>}
+            {d.stack.length > 0 && <div class="stackrow"><span class="label">Tech stack</span><div class="stack">{d.stack.map((x) => <span>{x}</span>)}</div></div>}
+            {d.harness && <p class="built-with">Built with my <a href="/projects/build-harness/">Build Harness</a>: dependency-gated build steps, gates and an independent verifier.</p>}
+            <p class="doc-links">
+              {d.links.techspec && <a href={d.links.techspec} rel="noopener">Tech spec ↗</a>}
+              {d.links.architecture && <a href={d.links.architecture} rel="noopener">Architecture doc ↗</a>}
+              {d.links.dataflow && <a href={d.links.dataflow} rel="noopener">Data flow doc ↗</a>}
+              {d.links.prd && <a href={d.links.prd} rel="noopener">PRD ↗</a>}
+            </p>
+          </section>
+        )}
+
         {st.evals?.length && (
           <section class="story" aria-labelledby="evals">
             <h2 id="evals">Evals and performance</h2>
@@ -197,24 +215,6 @@ const facts = [
                 {t.items.length > 0 && <ul>{t.items.map((x) => <li>{x}</li>)}</ul>}
               </li>
             ))}</ol>
-          </section>
-        )}
-
-        {hasHow && (
-          <section class="story" aria-labelledby="how-it-works">
-            <h2 id="how-it-works">Architecture and data flow</h2>
-            {diagrams.map((im) => (
-              <figure class="panel"><img src={im.src} alt={im.alt} loading="lazy" /><figcaption class="label">{im.kind === 'dataflow' ? 'Data flow' : 'Architecture'}{im.caption && ` · ${im.caption}`}</figcaption></figure>
-            ))}
-            {diagrams.length === 0 && <p class="muted-note">Diagrams are being exported from the design docs. Until then, the tech spec below has the full architecture.</p>}
-            {d.stack.length > 0 && <div class="stackrow"><span class="label">Tech stack</span><div class="stack">{d.stack.map((x) => <span>{x}</span>)}</div></div>}
-            {d.harness && <p class="built-with">Built with my <a href="/projects/build-harness/">Build Harness</a>: dependency-gated build steps, gates and an independent verifier.</p>}
-            <p class="doc-links">
-              {d.links.techspec && <a href={d.links.techspec} rel="noopener">Tech spec ↗</a>}
-              {d.links.architecture && <a href={d.links.architecture} rel="noopener">Architecture doc ↗</a>}
-              {d.links.dataflow && <a href={d.links.dataflow} rel="noopener">Data flow doc ↗</a>}
-              {d.links.prd && <a href={d.links.prd} rel="noopener">PRD ↗</a>}
-            </p>
           </section>
         )}
 
