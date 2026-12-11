@@ -53,7 +53,7 @@ methodology:
 images:
   - src: https://raw.githubusercontent.com/biplob819/gpu-cluster-scheduler/HEAD/docs/assets/system-design.svg
     alt: "System design: where Kueue admission, Volcano gang scheduling, kube-scheduler pack and spread scoring and time-slicing act on one shared pool of simulated GPUs, with observability, the one real GPU VM and what is not built here"
-    kind: architecture
+    kind: system
     caption: Blue boxes are built and tested here on the simulated cluster; orange ran on the one real GPU VM; dashed boxes are not built here (a real device plugin, multi-node GPU fabric, MIG, chargeback). Each policy ran alone on a fresh cluster, so the stack shows where each acts, not a tested combination.
   - src: https://raw.githubusercontent.com/biplob819/gpu-cluster-scheduler/HEAD/docs/assets/architecture.svg
     alt: "How the experiment is built: the simulated laptop cluster, the policies, SLURM in containers, the collector and the real-VM path"
