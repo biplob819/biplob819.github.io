@@ -11,7 +11,7 @@ tags: [HR tech, B2B SaaS, payroll, multi-tenant, Claude API]
 headline:
   value: "8"
   label: HR modules built and passing their tests, plus the marketing site. Pre-launch.
-  note: Signup is live at kovahr.com; the product launches once self-service is done. Each module counts only when it has logical, layout, flow, API and security tests. Built with my Build Harness (5,769 commits since March 2026, counted 20 Nov). Customer and revenue numbers are added as they become public.
+  note: Signup is live at kovahr.com; the product launches once self-service is done. Each module counts only when it has logical, layout, flow, API and security tests. Built with my Build Harness (9,616 commits since March 2026, counted 13 Dec). Customer and revenue numbers are added as they become public.
 metrics:
   - value: "6"
     label: "countries designed for from day one: US, UK, Australia, New Zealand, Canada, India"

@@ -9,15 +9,15 @@ featured: true
 order: 10
 tags: [harness engineering, Claude Code, agents, quality gates]
 headline:
-  value: 13,040
-  label: commits across the 10 repos it built, Kova and Insightsflow included
-  note: Counted on each repo's main branch on 20 Nov 2026 (Kova 5,769; Insightsflow 6,300, built with a teammate, so those are the team's; the eight AI builds 971).
+  value: 19,568
+  label: commits across the 14 repos it built, Kova and Insightsflow included
+  note: Counted with scripts/evidence.py on each repo's main branch on 13 Dec 2026 (Kova 9,616; Insightsflow 8,364, built with a teammate, so those are the team's; EvalKit and the eleven AI builds 1,588).
 metrics:
-  - value: "1,755"
-    label: capability rows tracked, 748 green with proofs
-  - value: "1,751"
+  - value: "2,005"
+    label: capability rows tracked, 1,480 green with proofs
+  - value: "3,072"
     label: decisions recorded
-  - value: "286"
+  - value: "475"
     label: lessons, each with a control
   - value: "33"
     label: pre-push gates on Kova
@@ -49,7 +49,7 @@ Coding agents repeat mistakes. A rule written in a prompt is forgotten twenty tu
 
 ## What it is
 
-The harness behind Kova's 5,769 commits, Insightsflow, and every AI build on this site, extracted into a reusable kit:
+The harness behind Kova's 9,616 commits, Insightsflow, and every AI build on this site, extracted into a reusable kit:
 
 - **Guides (before the agent acts).** A constitution file, a short list of standing principles re-injected on every turn by a hook, and spec-driven skills: specify, plan, tasks, implement, analyze, converge.
 - **Computational sensors (after).** Lint, type-check and unit tests on every commit and push, plus a manifest of pre-push gates, each written after a real escape.
