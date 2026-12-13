@@ -3,7 +3,7 @@ title: Voice RAG Reference
 tagline: A voice assistant over a team's own documents, its citations checked before it speaks, measured stage by stage on free T4 GPUs under synthetic load and speech.
 kind: case-study
 status: shipped
-role: Product and build
+role: Self-built
 year: 2026
 featured: false
 order: 20
@@ -111,7 +111,7 @@ story:
   overview: "A voice assistant that answers questions about the Kubernetes documentation out loud, measured stage by stage on two of Kaggle's free T4 GPUs on a single node. Open models run directly: Parakeet for speech in, NeMo Retriever embed and rerank, Qwen3-4B-Instruct on vLLM, and Kokoro for speech out. Every answer's citations are checked before it is spoken. Five speed changes were measured alone and together, an agent step was built twice, and a reference architecture, a docker compose deployment and a workshop package the result. Thresholds were committed before every run, and every result is published pass or fail."
   impact:
     - "Headline: the re-run on the same audio met the 2.5 s voice-to-voice target with quality held: a median of 2,312 ms from the end of a spoken question to the first audio of its answer (target under 2,500 ms), with 71 correct, 65 grounded-correct and 89 citation-check passes of 100, against 68, 60 and 86 for the unchanged pipeline measured in the same session on the same audio (PASS)."
-    - Cut the wait before the first word. The largest single savings came from sending fewer passages with prefix caching (881 ms faster) and speaking each sentence once its citation passes (793 ms), off a 4,913 ms baseline; all five changes together reached 2,312 ms.
+    - Cut the wait before the first word. The largest single savings came from sending fewer passages with prefix caching (881 ms faster) and speaking each sentence once its citation passes (793 ms), off a 4,913 ms baseline measured in the same re-run (the first voice-loop run measured 4,878 ms); all five changes together reached 2,312 ms.
     - Check grounding, not only correctness. The text baseline answered 88 of 100 questions correctly, but only 68 cited a passage holding the gold evidence.
     - Judge a quality guard on the same input. The first speed run compared its answers with scores measured on audio synthesised in another session, so even its unchanged baseline failed; a baseline in the same session, on the same audio, made the comparison fair.
     - Make an agent's choice a separate, forced call. Offered inside the answer prompt, the model never acted and lost answers; a separate router call acted, lost none, and cost 2,295 ms per turn at the median.
@@ -255,7 +255,7 @@ The headline: the re-run on the same audio met the 2.5 s voice-to-voice target w
 
 What the results show a platform owner should do:
 
-- **Cut the wait before the first word.** The largest single savings came from sending fewer passages with prefix caching (881 ms faster) and speaking each sentence once its citation passes (793 ms), off a 4,913 ms baseline; all five changes together reached 2,312 ms.
+- **Cut the wait before the first word.** The largest single savings came from sending fewer passages with prefix caching (881 ms faster) and speaking each sentence once its citation passes (793 ms), off a 4,913 ms baseline measured in the same re-run (the first voice-loop run measured 4,878 ms); all five changes together reached 2,312 ms.
 - **Check grounding, not only correctness.** The text baseline answered 88 of 100 questions correctly, but only 68 cited a passage holding the gold evidence.
 - **Judge a quality guard on the same input.** The first speed run compared its answers with scores measured on audio synthesised in another session, so even its unchanged baseline failed; a baseline in the same session, on the same audio, made the comparison fair.
 - **Make an agent's choice a separate, forced call.** Offered inside the answer prompt, the model never acted and lost answers; a separate router call acted, lost none, and cost 2,295 ms per turn at the median.

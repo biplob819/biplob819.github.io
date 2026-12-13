@@ -3,7 +3,7 @@ title: GPU Cluster Scheduler
 tagline: Five GPU scheduling policies and SLURM compared on a laptop Kubernetes cluster with simulated GPUs and a synthetic trace, plus one real GPU VM set up by hand.
 kind: case-study
 status: shipped
-role: Product and build
+role: Self-built
 year: 2026
 featured: false
 order: 40

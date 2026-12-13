@@ -3,7 +3,7 @@ title: Inference Bench
 tagline: vLLM and SGLang measured on free T4 GPUs with synthetic load, a quality score beside every speed number, and a cost model checked blind.
 kind: case-study
 status: shipped
-role: Product and build
+role: Self-built
 year: 2026
 featured: false
 order: 10

@@ -126,7 +126,7 @@ export const now = [
   'Co-Instructor on Building AI Products, Systems & Services at IIT Kharagpur with upGrad: 187 students in the first cohort.',
   'Building Kova, an HR platform for growing companies (pre-launch).',
   'Getting Insightsflow, embedded analytics for SaaS teams, ready to launch.',
-  'Nine public AI builds, all complete; eight are scored with EvalKit, and the last of those, Gemma, released v1.0.0 on Hugging Face.',
+  'Twelve public AI builds, all complete; eight are scored with EvalKit, and the last of those, Gemma, released v1.0.0 on Hugging Face.',
   'Released the Build Harness as open source: the Claude Code harness behind Kova, Insightsflow and the eight EvalKit-scored builds.',
   'PhD research at IIT Kharagpur, and training.',
 ];

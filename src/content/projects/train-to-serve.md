@@ -3,7 +3,7 @@ title: Train to Serve
 tagline: LoRA and QLoRA tuning of a small open model on one or two free Kaggle T4 GPUs, a pre-registered promotion gate, and multi-LoRA serving on vLLM, on a synthetic text-to-SQL dataset.
 kind: case-study
 status: shipped
-role: Product and build
+role: Self-built
 year: 2026
 featured: false
 order: 30
@@ -162,7 +162,7 @@ story:
     - name: Tuned adapter against the base model
       data: 3,579 held-out rows, one vLLM engine for both passes
       method: Execution accuracy in SQLite; gain of at least 5 points with a 95% paired bootstrap interval above zero, valid SQL no more than 2 points lower
-      result: +8.02 points (62.75 to 70.77), interval 6.71 to 9.36; valid SQL up 0.78 points
+      result: +8.02 points (62.75 to 70.77), interval 6.71 to 9.36; valid SQL up 0.78 points in this evaluation (0.84 in the promotion-gate evaluation)
       status: pass
       url: https://github.com/biplob819/train-to-serve/blob/main/results/n21/promotion.json
     - name: Seeded rerun
@@ -220,7 +220,7 @@ story:
     - metric: Valid SQL share against the base
       kind: guardrail
       target: no more than 2 points lower
-      current: 0.84 points higher (default adapter)
+      current: 0.84 points higher (default adapter, promotion-gate evaluation; 0.78 in its first evaluation)
       how: Each prediction is prepared against its row's schema; the gate refuses a drop over the bar.
     - metric: Multi-LoRA median latency overhead
       kind: guardrail
